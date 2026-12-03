@@ -61,18 +61,18 @@ methods:
           since: "2.1"
           doc: |
             Whether the row page is the last.
-        - name: updateCount
-          type: long
-          nullable: false
-          since: "2.1"
-          doc: |
-            The number of updated rows.
         - name: error
           type: SqlError
           nullable: true
           since: "2.1"
           doc: |
             Error object.
+        - name: isRowSet
+          type: boolean
+          nullable: false
+          since: "2.7"
+          doc: |
+            Is true, the result have returned some rows.
   - id: 2
     name: fetch_reserved
     since: "2.1"
@@ -204,12 +204,6 @@ methods:
           since: "2.2"
           doc: |
             Row page.
-        - name: updateCount
-          type: long
-          nullable: false
-          since: "2.2"
-          doc: |
-            The number of updated rows.
         - name: error
           type: SqlError
           nullable: true
@@ -228,6 +222,12 @@ methods:
           since: "2.6"
           doc: |
             Index of the partition-determining argument, -1 if not applicable.
+        - name: isRowSet
+          type: boolean
+          nullable: false
+          since: "2.7"
+          doc: |
+            Is true, the result have returned some rows.
   - id: 5
     name: fetch
     since: "2.2"
