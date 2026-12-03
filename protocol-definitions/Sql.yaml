@@ -70,7 +70,7 @@ methods:
         - name: isRowSet
           type: boolean
           nullable: false
-          since: "2.7"
+          since: "2.11"
           doc: |
             Is true, the result have returned some rows.
   - id: 2
@@ -225,7 +225,7 @@ methods:
         - name: isRowSet
           type: boolean
           nullable: false
-          since: "2.7"
+          since: "2.11"
           doc: |
             Is true, the result have returned some rows.
   - id: 5
