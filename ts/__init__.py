@@ -15,8 +15,7 @@ ts_ignore_service_list = {"MC", "ExecutorService", "TransactionalMap", "Transact
                           "Client.triggerPartitionAssignment", "Map.addInterceptor", "Map.addPartitionLostListener",
                           "Map.eventJournalRead", "Map.eventJournalSubscribe", "Map.fetchKeys", "Map.fetchWithQuery",
                           "Map.project", "Map.projectWithPredicate", "Map.removeInterceptor", "Map.removePartitionLostListener",
-                          "Map.submitToKey", "ReplicatedMap.addNearCacheEntryListener", "Topic.addMessageListener",
-                          "Topic.publishAll", "Topic.publish", "Topic.removeMessageListener", "Map.replaceAll"}
+                          "Map.submitToKey", "ReplicatedMap.addNearCacheEntryListener", "Map.replaceAll"}
 
 
 def ts_types_encode(key):
@@ -80,7 +79,7 @@ class ImportPathHolder:
 
 
 class PathHolders:
-    Long = ImportPathHolder('Long', 'long', is_internal_file=False, import_as_wildcard=True)
+    Long = ImportPathHolder('Long', 'long', is_internal_file=True, import_as_wildcard=False)
     UUID = ImportPathHolder('UUID', 'core/UUID')
     Data = ImportPathHolder('Data', 'serialization/Data')
     DataCodec = ImportPathHolder('DataCodec', 'builtin/DataCodec', is_builtin_codec=True)

@@ -767,7 +767,8 @@ def create_environment(lang, namespace):
     env.globals["item_type"] = item_type
     env.globals["key_type"] = key_type
     env.globals["value_type"] = value_type
-    env.globals["namespace"] = namespace
+    if lang in [SupportedLanguages.JAVA, SupportedLanguages.CS]:
+        env.globals["namespace"] = namespace
     env.globals["lang_types_encode"] = language_specific_funcs["lang_types_encode"][lang]
     env.globals["lang_types_decode"] = language_specific_funcs["lang_types_decode"][lang]
     env.globals["lang_name"] = language_specific_funcs["lang_name"][lang]

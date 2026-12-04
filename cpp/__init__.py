@@ -1,21 +1,39 @@
-cpp_ignore_service_list = {"Cache", "XATransaction", "ContinuousQuery", "DurableExecutor", "CardinalityEstimator",
-                           "ScheduledExecutor", "DynamicConfig", "MC", "Sql", "CPSubsystem", "Jet", "Client.addPartitionLostListener",
-                           "Client.removePartitionLostListener", "Client.getDistributedObjects",
-                           "Client.addDistributedObjectListener", "Client.removeDistributedObjectListener",
-                           "Client.deployClasses", "Client.createProxies", "Client.triggerPartitionAssignment",
-                           "Client.addMigrationListener", "Client.removeMigrationListener", "Client.sendSchema",
-                           "Client.fetchSchema", "Client.sendAllSchemas",
-                           "Map.addEntryListenerToKeyWithPredicate", "Map.addPartitionLostListener",
-                           "Map.removePartitionLostListener", "Map.loadAll", "Map.loadGivenKeys", "Map.fetchKeys",
-                           "Map.fetchEntries", "Map.aggregate", "Map.aggregateWithPredicate", "Map.project",
-                           "Map.projectWithPredicate", "Map.fetchNearCacheInvalidationMetadata", "Map.fetchWithQuery",
-                           "Map.eventJournalSubscribe", "Map.eventJournalRead", "Map.setTtl", "Map.putWithMaxIdle",
-                           "Map.putTransientWithMaxIdle", "Map.setWithMaxIdle", "Map.putIfAbsentWithMaxIdle",
-                           "MultiMap.delete", "MultiMap.putAll",
-                           "Topic.publishAll",
-                           "List.iterator", "List.listIterator",
-                           "TransactionalMap.getForUpdate", "TransactionalMap.containsValue",
-                           "TransactionalQueue.take",  "TransactionalQueue.peek", }
+cpp_ignore_service_list = {
+    "Cache",
+    "CardinalityEstimator",
+    "Client.addPartitionLostListener",
+    "Client.removePartitionLostListener", "Client.getDistributedObjects",
+    "Client.addDistributedObjectListener", "Client.removeDistributedObjectListener",
+    "Client.deployClasses", "Client.createProxies",
+    "Client.addMigrationListener", "Client.removeMigrationListener", "Client.addCPGroupViewListener",
+    "Client.tpcAuthentication",
+    "CPMap",
+    "ContinuousQuery",
+    "CPSubsystem",
+    "DurableExecutor",
+    "DynamicConfig",
+    "Experimental",
+    "Jet",
+    "List.iterator", "List.listIterator",
+    "Map.addEntryListenerToKeyWithPredicate", "Map.addPartitionLostListener",
+    "Map.removePartitionLostListener", "Map.loadAll", "Map.loadGivenKeys", "Map.fetchKeys",
+    "Map.fetchEntries", "Map.aggregate", "Map.aggregateWithPredicate", "Map.project",
+    "Map.projectWithPredicate", "Map.fetchNearCacheInvalidationMetadata", "Map.fetchWithQuery",
+    "Map.eventJournalSubscribe", "Map.eventJournalRead", "Map.setTtl", "Map.putWithMaxIdle",
+    "Map.putTransientWithMaxIdle", "Map.setWithMaxIdle", "Map.putIfAbsentWithMaxIdle",
+    "Map.putAllWithMetadata",
+    "MC",
+    "MultiMap.delete", "MultiMap.putAll",
+    "ReplicatedMap.putAllWithMetadata", "ReplicatedMap.fetchEntryViews",
+    "ReplicatedMap.endEntryViewIteration",
+    "ScheduledExecutor",
+    "Sql.execute_reserved", "Sql.fetch_reserved", "Sql.mappingDdl",
+    "Topic.publishAll",
+    "TransactionalMap.getForUpdate", "TransactionalMap.containsValue",
+    "TransactionalQueue.take", "TransactionalQueue.peek",
+    "VectorCollection",
+    "XATransaction",
+}
 
 
 def cpp_types_encode(key):
@@ -24,7 +42,7 @@ def cpp_types_encode(key):
     except KeyError:
         cpp_type = _cpp_types_common[key]
     if cpp_type == "NA":
-        raise NotImplementedError("Missing type Mapping")
+        raise NotImplementedError("Missing type Mapping for " + key)
     return cpp_type
 
 
@@ -34,7 +52,7 @@ def cpp_types_decode(key):
     except KeyError:
         cpp_type = _cpp_types_common[key]
     if cpp_type == "NA":
-        raise NotImplementedError("Missing type Mapping")
+        raise NotImplementedError("Missing type Mapping for " + key)
     return cpp_type
 
 
@@ -42,7 +60,7 @@ def get_size(type):
     try:
         size = _type_size[type]
     except KeyError:
-        raise NotImplementedError("Missing type size mapping")
+        raise NotImplementedError("Missing type size Mapping " + type)
     return size
 
 
@@ -101,9 +119,12 @@ _cpp_types_common = {
     "byteArray": "std::vector<byte>",
     "String": "std::string",
     "Data": "serialization::pimpl::data",
+    "Schema": "serialization::pimpl::schema",
 
     "Address": "address",
     "Member": "member",
+    "MemberVersion": "member::version",
+    "Version": "internal::version",
     "ErrorHolder": "Hazelcast.Client.Protocol.ErrorHolder",
     "StackTraceElement": "protocol::codec::StackTraceElement",
     "SimpleEntryView": "map::data_entry_view",
@@ -142,7 +163,7 @@ _cpp_types_common = {
     "EntryList_Address_List_Integer": "std::vector<std::pair<address, std::vector<int32_t>>>",
     "MapIndexConfig": "NA",
 
-    "SqlQueryId": "NA",
+    "SqlQueryId": "sql::impl::query_id",
     "SqlError": "NA",
     "SqlColumnMetadata": "NA",
     "CPMember": "NA",
@@ -156,6 +177,9 @@ _cpp_types_common = {
     "List_VectorPair": "NA",
     "VectorSearchOptions": "NA",
     "VectorSearchResult": "NA",
+
+    "Schema": "serialization::pimpl::schema",
+    "List_Schema": "std::vector<serialization::pimpl::schema>"
 }
 
 _cpp_types_encode = {
@@ -165,8 +189,7 @@ _cpp_types_encode = {
     "Xid": "NA",
     "ClientBwListEntry": "NA",
     "MemberInfo": "member",
-    "MemberVersion": "Hazelcast.Core.MemberVersion",
-    "Version": "NA",
+    "MemberVersion": "member::version",
     "MCEvent": "NA",
     "AnchorDataListHolder": "codec::holder::anchor_data_list",
     "PagingPredicateHolder": "codec::holder::paging_predicate_holder",
@@ -193,6 +216,7 @@ _cpp_types_encode = {
     "List_StackTraceElement": "std::vector<protocol::codec::StackTraceElement>",
     "List_ClientBwListEntry": "NA",
     "List_MCEvent": "NA",
+    "List_Schema": "std::vector<serialization::pimpl::schema>",
 
     "EntryList_String_String": "std::vector<std::pair<std::string, std::string>>",
     "EntryList_String_byteArray": "std::vector<std::pair<std::string, std::vector<byte>>>",
@@ -219,7 +243,7 @@ _cpp_types_decode = {
     "Xid": "NA",
     "ClientBwListEntry": "NA",
     "MemberInfo": "member",
-    "MemberVersion": "Hazelcast.Core.MemberVersion",
+    "MemberVersion": "member::version",
     "MCEvent": "NA",
     "AnchorDataListHolder": "codec::holder::anchor_data_list",
     "PagingPredicateHolder": "codec::holder::paging_predicate_holder",
